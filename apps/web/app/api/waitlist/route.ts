@@ -1,4 +1,4 @@
-import { Prisma, PrismaClient } from "@brand2flow/database";
+import { PrismaClient } from "@brand2flow/database";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_PER_IP = 5;
@@ -40,8 +40,11 @@ export async function POST(request: Request) {
     await db.waitlistSignup.create({ data: { email, ip } });
     return Response.json({ ok: true });
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")
-      return Response.json({ ok: true });
+    const code =
+      typeof error === "object" && error !== null && "code" in error
+        ? (error as { code?: unknown }).code
+        : undefined;
+    if (code === "P2002") return Response.json({ ok: true });
     return Response.json(
       { error: "We could not save your request. Please try again." },
       { status: 503 },
