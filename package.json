@@ -1,0 +1,22 @@
+{
+  "name": "brand2flow",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @brand2flow/api --filter @brand2flow/web dev",
+    "generate": "pnpm --filter @brand2flow/database generate",
+    "db:migrate": "pnpm --filter @brand2flow/database migrate",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

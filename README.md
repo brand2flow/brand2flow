@@ -1,0 +1,23 @@
+# Brand2Flow
+
+React and Vite frontend, Node.js and Express API, Supabase Auth, and PostgreSQL managed with Prisma. This foundation covers registration, email confirmation when enabled, sign-in, and workspace onboarding and access.
+
+## Local setup
+
+1. Use Node.js 24 and pnpm 11.25.0. Run `pnpm install --frozen-lockfile`.
+2. Copy the three `.env.example` files in `apps/web`, `apps/api`, and `packages/database` to `.env` files alongside their examples.
+3. In both app environments, set the same Supabase project URL and publishable key. Keep database URLs in the server and database environments. Never put them in a `VITE_` variable.
+4. Set `DATABASE_URL` in both the API and database environments using the Supabase connection string for the server database role. Set `DIRECT_URL` in the database environment to a direct connection or Supabase's session pooler connection for migrations. For a dedicated local PostgreSQL instance, both values can use the same connection.
+5. Enable the Supabase email provider and authorize `http://localhost:5173/workspaces` as an authentication redirect URL. Set the Supabase site URL to the frontend address for the environment.
+6. Run `pnpm generate`, then `pnpm db:migrate` against the intended development database.
+7. Run `pnpm dev`. Open [the frontend](http://localhost:5173) or check [API health](http://localhost:4000/health).
+
+Run `pnpm lint`, `pnpm typecheck`, and `pnpm build` to verify a change. The checked-in GitHub Actions workflow runs these commands after dependency installation and Prisma client generation.
+
+## Workspace access
+
+The API verifies the Supabase bearer token, derives the user ID from it, and queries workspace memberships for every read. It creates the first owner membership in the same transaction as the workspace. A workspace unavailable to the current user returns 404. PostgreSQL row-level security denies direct browser access to the tables. The API connects with the server database role and is responsible for membership checks.
+
+## Next milestone
+
+Build drafts, media uploads, the calendar, and a publishing worker. Add a social adapter once the corresponding test account and permissions are available. The initial release does not connect to external social platforms.
