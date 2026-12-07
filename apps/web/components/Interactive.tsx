@@ -6,6 +6,7 @@ import {
   ArrowRight,
   ChevronDown,
   Menu,
+  Play,
   X,
   CalendarDays,
   WandSparkles,
@@ -128,6 +129,49 @@ export function Header() {
         </nav>
       )}
     </header>
+  );
+}
+const heroStage = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
+};
+const heroItem = {
+  hidden: { opacity: 0, y: 18 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
+  },
+};
+export function HeroCopy() {
+  const reduced = useReducedMotion();
+  return (
+    <motion.div
+      className="hero-copy"
+      initial={reduced ? false : "hidden"}
+      animate="show"
+      variants={heroStage}
+    >
+      <motion.div className="overline" variants={heroItem}>
+        <i /> SOCIAL MEDIA WORKSPACE
+      </motion.div>
+      <motion.h1 variants={heroItem}>
+        Your entire social media world.{" "}
+        <em>One intelligent platform.</em>
+      </motion.h1>
+      <motion.p variants={heroItem}>
+        Bring ideas, people and publishing into one shared workspace. Give
+        every brand a clearer path from first draft to launch.
+      </motion.p>
+      <motion.div className="actions" variants={heroItem}>
+        <a className="btn" href="#waitlist">
+          Join the waitlist <ArrowRight size={17} />
+        </a>
+        <a className="btn ghost" href="#demo">
+          <Play size={14} /> Explore demo
+        </a>
+      </motion.div>
+    </motion.div>
   );
 }
 const descriptions = [

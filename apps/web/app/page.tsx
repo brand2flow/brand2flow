@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   AudioLines,
   BriefcaseBusiness,
   Building2,
@@ -9,7 +8,6 @@ import {
   Fingerprint,
   Instagram,
   LockKeyhole,
-  Play,
   ShieldCheck,
   ShoppingBag,
   Users,
@@ -22,6 +20,7 @@ import {
 import {
   Demo,
   Header,
+  HeroCopy,
   Pricing,
   Waitlist,
   Wordmark,
@@ -118,27 +117,7 @@ export default function Home() {
       <main id="main">
         <section className="hero">
           <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <div className="overline">
-                <i /> SOCIAL MEDIA WORKSPACE
-              </div>
-              <h1>
-                Your entire social media world.{" "}
-                <em>One intelligent platform.</em>
-              </h1>
-              <p>
-                Bring ideas, people and publishing into one shared workspace.
-                Give every brand a clearer path from first draft to launch.
-              </p>
-              <div className="actions">
-                <a className="btn" href="#waitlist">
-                  Join the waitlist <ArrowRight size={17} />
-                </a>
-                <a className="btn ghost" href="#demo">
-                  <Play size={14} /> Explore demo
-                </a>
-              </div>
-            </div>
+            <HeroCopy />
             <HeroVisual />
           </div>
         </section>

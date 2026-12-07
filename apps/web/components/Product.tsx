@@ -1,3 +1,5 @@
+"use client";
+import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import {
   Aperture,
   ArrowUpRight,
@@ -40,6 +42,8 @@ export function Chart() {
         fill="#ede9fe"
       />
       <path
+        className="chart-line"
+        pathLength="1"
         d="M0 94C32 96 38 62 68 69S105 97 137 59 183 75 215 45 257 65 294 31 347 54 400 9"
         stroke="#7c3aed"
         strokeWidth="3"
@@ -173,8 +177,34 @@ export function Preview({ stage = "Plan" }: { stage?: Stage }) {
   );
 }
 export function HeroVisual() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse") return;
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: py * -10, y: px * 14 });
+  }
+  function resetTilt() {
+    setTilt({ x: 0, y: 0 });
+  }
+
   return (
-    <div className="hero-visual">
+    <div
+      className="hero-visual"
+      ref={ref}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetTilt}
+      style={
+        {
+          "--tilt-x": `${tilt.x}deg`,
+          "--tilt-y": `${tilt.y}deg`,
+        } as CSSProperties
+      }
+    >
       <div className="halo" />
       <div className="orbit o1" />
       <div className="orbit o2" />
