@@ -1042,7 +1042,7 @@
   max-width: 600px;
 }
 .mascot-orb {
-  transform-origin: 148px 60px;
+  transform-origin: 100px 16px;
   animation: mascot-float 3.2s ease-in-out infinite;
 }
 @keyframes mascot-float {
