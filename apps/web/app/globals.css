@@ -385,11 +385,33 @@
   letter-spacing: -0.045em;
 }
 .status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 10px;
   color: #584297;
   background: #f1ebff;
   border-radius: 30px;
-  padding: 3px 8px;
+  padding: 3px 8px 3px 6px;
+}
+.status-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7c3aed;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 #7c3aed40;
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 4px #7c3aed10;
+  }
 }
 .period {
   margin: 14px 0 8px;
@@ -758,6 +780,16 @@
   background: white;
   box-shadow: 0 2px 4px #14162419;
 }
+.price-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.price-note {
+  font-size: 12px;
+  color: #8a93a8;
+  margin-top: 10px;
+}
 .price-grid {
   margin-top: 16px;
 }
@@ -816,7 +848,7 @@
 }
 .footer {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr);
+  grid-template-columns: 2fr repeat(4, 1fr);
   padding-block: 48px;
   gap: 24px;
 }
@@ -832,6 +864,47 @@
 .footer a:hover,
 .desktop-nav a:hover {
   text-decoration: underline;
+}
+.site .legal {
+  max-width: 720px;
+  padding-block: 56px 96px;
+}
+.site .legal h2 {
+  font-size: 22px;
+  margin: 32px 0 10px;
+}
+.site .legal p,
+.site .legal li {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.site .legal ul {
+  margin: 10px 0 10px 20px;
+  display: grid;
+  gap: 6px;
+}
+.site .legal a {
+  color: #6235c4;
+  font-weight: 650;
+  text-decoration: underline;
+}
+.draft-banner {
+  background: #fff4e5;
+  border: 1px solid #f3c988;
+  color: #714c0b;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.draft-banner strong {
+  color: #5c3b06;
+}
+.legal-updated {
+  font-size: 13px;
+  color: #8a93a8;
+  margin-top: -6px;
 }
 @keyframes ticker {
   to {
@@ -990,7 +1063,7 @@
     padding: 10px 4px;
   }
   .footer {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     font-size: 13px;
   }
   .footer > div:first-child {

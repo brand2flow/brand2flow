@@ -383,6 +383,12 @@ export default function Home() {
             ["Log in", "/sign-in"],
             ["Register", "/sign-up"],
           ],
+          [
+            "Legal",
+            ["Privacy (draft)", "/privacy"],
+            ["Terms (draft)", "/terms"],
+            ["Contact", "/contact"],
+          ],
         ].map(([group, ...items]) => (
           <div key={String(group)}>
             <strong>{group}</strong>

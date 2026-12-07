@@ -29,3 +29,12 @@ model WorkspaceMember {
   @@id([workspaceId, userId])
   @@index([userId])
 }
+
+model WaitlistSignup {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String   @unique @db.VarChar(254)
+  ip        String?  @db.VarChar(64)
+  createdAt DateTime @default(now())
+
+  @@index([ip, createdAt])
+}

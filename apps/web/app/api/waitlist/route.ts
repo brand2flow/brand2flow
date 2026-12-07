@@ -1,6 +1,17 @@
-import { DatabaseSync } from "node:sqlite";
-import { mkdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { Prisma, PrismaClient } from "@brand2flow/database";
+
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_PER_IP = 5;
+
+const globalForPrisma = globalThis as unknown as { brand2flowDb?: PrismaClient };
+const db = globalForPrisma.brand2flowDb ?? new PrismaClient();
+if (process.env.NODE_ENV !== "production") globalForPrisma.brand2flowDb = db;
+
+function clientIp(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0].trim().slice(0, 64);
+  return request.headers.get("x-real-ip")?.slice(0, 64) || "unknown";
+}
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
@@ -14,25 +25,23 @@ export async function POST(request: Request) {
       { error: "Enter a valid email address." },
       { status: 400 },
     );
+
+  const ip = clientIp(request);
   try {
-    const file = resolve(
-      /* turbopackIgnore: true */ process.env.WAITLIST_DB ||
-        ".data/waitlist.sqlite",
-    );
-    mkdirSync(dirname(file), { recursive: true });
-    const db = new DatabaseSync(file);
-    try {
-      db.exec(
-        "CREATE TABLE IF NOT EXISTS waitlist (email TEXT PRIMARY KEY, joined_at TEXT DEFAULT CURRENT_TIMESTAMP)",
+    const recentFromIp = await db.waitlistSignup.count({
+      where: { ip, createdAt: { gt: new Date(Date.now() - RATE_LIMIT_WINDOW_MS) } },
+    });
+    if (recentFromIp >= RATE_LIMIT_MAX_PER_IP)
+      return Response.json(
+        { error: "Too many requests. Please try again in a few minutes." },
+        { status: 429 },
       );
-      db.prepare(
-        "INSERT INTO waitlist(email) VALUES (?) ON CONFLICT(email) DO NOTHING",
-      ).run(email);
-    } finally {
-      db.close();
-    }
+
+    await db.waitlistSignup.create({ data: { email, ip } });
     return Response.json({ ok: true });
-  } catch {
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")
+      return Response.json({ ok: true });
     return Response.json(
       { error: "We could not save your request. Please try again." },
       { status: 503 },

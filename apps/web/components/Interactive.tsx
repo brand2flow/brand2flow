@@ -46,6 +46,12 @@ const menus = {
     ["Security", "Workspace access and privacy", "security"],
     ["FAQ", "Answers before you join", "faq"],
   ],
+  Company: [
+    ["Pricing", "Provisional plan preview", "pricing"],
+    ["Privacy", "Draft, pending legal review", "/privacy"],
+    ["Terms", "Draft, pending legal review", "/terms"],
+    ["Contact", "Reach the team", "/contact"],
+  ],
 };
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -74,7 +80,10 @@ export function Header() {
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content className="mega">
                   {links.map(([label, desc, id]) => (
-                    <NavigationMenu.Link key={id} href={"#" + id}>
+                    <NavigationMenu.Link
+                      key={id}
+                      href={id.startsWith("/") ? id : "#" + id}
+                    >
                       <b>{label}</b>
                       <small>{desc}</small>
                     </NavigationMenu.Link>
@@ -105,15 +114,17 @@ export function Header() {
       </div>
       {open && (
         <nav className="mobile-nav" aria-label="Mobile navigation">
-          {[
-            ...menus.Product,
-            ...menus.Resources,
-            ["Pricing", "", "pricing"],
-          ].map(([name, , id]) => (
-            <a key={id} href={"#" + id} onClick={() => setOpen(false)}>
-              {name}
-            </a>
-          ))}
+          {[...menus.Product, ...menus.Resources, ...menus.Company].map(
+            ([name, , id]) => (
+              <a
+                key={id}
+                href={id.startsWith("/") ? id : "#" + id}
+                onClick={() => setOpen(false)}
+              >
+                {name}
+              </a>
+            ),
+          )}
         </nav>
       )}
     </header>
@@ -181,33 +192,66 @@ const plans = [
   ["Studio", 49, "Multi-brand planning and reviews"],
   ["Agency", 99, "Client workspaces and reporting"],
 ] as const;
+const currencies = {
+  USD: { symbol: "$", code: "USD", rate: 1 },
+  INR: { symbol: "₹", code: "INR", rate: 83 },
+} as const;
+type Currency = keyof typeof currencies;
 export function Pricing() {
   const [year, setYear] = useState(false);
+  const [currency, setCurrency] = useState<Currency>("USD");
+  const { symbol, code, rate } = currencies[currency];
   return (
     <>
-      <div className="switch" aria-label="Billing period" role="group">
-        {["Monthly", "Yearly"].map((s, i) => (
-          <button
-            aria-pressed={year === !!i}
-            key={s}
-            onClick={() => setYear(!!i)}
-          >
-            {s}
-          </button>
-        ))}
+      <div className="price-controls">
+        <div className="switch" aria-label="Billing period" role="group">
+          {["Monthly", "Yearly"].map((s, i) => (
+            <button
+              aria-pressed={year === !!i}
+              key={s}
+              onClick={() => setYear(!!i)}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+        <div className="switch" aria-label="Currency" role="group">
+          {(Object.keys(currencies) as Currency[]).map((c) => (
+            <button
+              aria-pressed={currency === c}
+              key={c}
+              onClick={() => setCurrency(c)}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
       </div>
+      <p className="price-note">
+        Provisional pricing, pending approval. Figures are illustrative and
+        not yet billable.
+      </p>
       <div className="price-grid">
-        {plans.map(([s, p, d]) => (
-          <article key={s}>
-            <h3>{s}</h3>
-            <p>{d}</p>
-            <strong>${year ? p * 10 : p}</strong>
-            <small> USD / {year ? "year" : "month"}</small>
-            <a href="#waitlist">
-              Join waitlist <ArrowRight size={15} />
-            </a>
-          </article>
-        ))}
+        {plans.map(([s, p, d]) => {
+          const amount = Math.round(p * (year ? 10 : 1) * rate);
+          return (
+            <article key={s}>
+              <h3>{s}</h3>
+              <p>{d}</p>
+              <strong>
+                {symbol}
+                {amount.toLocaleString(currency === "INR" ? "en-IN" : "en-US")}
+              </strong>
+              <small>
+                {" "}
+                {code} / {year ? "year" : "month"}
+              </small>
+              <a href="#waitlist">
+                Join waitlist <ArrowRight size={15} />
+              </a>
+            </article>
+          );
+        })}
       </div>
     </>
   );
