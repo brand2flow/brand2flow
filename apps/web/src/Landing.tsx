@@ -68,7 +68,7 @@ export function Landing({ signedIn, brand }: { signedIn: boolean; brand: ReactNo
           {brand}
           <nav className="flow-nav" aria-label="Main navigation">
             <a href="#workflow">Workflow</a>
-            <a href="#availability">Availability</a>
+            <a href="#availability">Early access</a>
           </nav>
           <nav className="flow-account" aria-label="Account">
             {!signedIn && <Link className="flow-sign-in" to="/sign-in">Sign in</Link>}
@@ -80,16 +80,17 @@ export function Landing({ signedIn, brand }: { signedIn: boolean; brand: ReactNo
       </header>
       <main>
         <section className="flow-hero flow-wrap" aria-labelledby="flow-title">
+          <img className="campaign-photo" src="/media/campaign.jpg" alt="" fetchPriority="high" />
           <div className="flow-hero-copy">
             <p className="flow-kicker"><span aria-hidden="true" /> Social media workspace</p>
-            <h1 id="flow-title">Make your<br className="flow-title-break" /> brand <em>flow.</em></h1>
-            <p className="flow-lead">One workspace for every brand. Bring your team together and build a clearer plan for what goes live next.</p>
+            <h1 id="flow-title">Your brand,<br /><em>in motion.</em></h1>
+            <p className="flow-lead">Give every brand a home and every creative team a shared space to work.</p>
             <div className="flow-actions">
               <Link className="flow-button" to={accountRoute}>{accountLabel} <ArrowRight size={18} aria-hidden="true" /></Link>
               <a className="flow-secondary" href="#workflow">Explore the workflow <ChevronRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
-          <WorkspacePreview />
+
         </section>
 
         <section id="workflow" className="flow-workflow flow-wrap">
@@ -97,6 +98,7 @@ export function Landing({ signedIn, brand }: { signedIn: boolean; brand: ReactNo
             <h2>From first idea<br />to publish day.</h2>
             <p>Brand2Flow starts with dedicated workspaces for brands and teams. The next releases add tools to create, review, and schedule content.</p>
           </div>
+          <WorkspacePreview />
           <div className="flow-cards">
             {workflow.map(({ icon: Icon, title, description, status }) => (
               <article className="flow-card" key={title}>
