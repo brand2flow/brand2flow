@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile && pnpm --filter @brand2flow/database generate",
   "buildCommand": "pnpm run build",
   "outputDirectory": ".next"
 }
