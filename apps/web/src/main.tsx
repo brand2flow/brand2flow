@@ -1,12 +1,14 @@
-import { StrictMode, useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+
 import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, Building2, LayoutDashboard, LogOut, Plus, Workflow } from 'lucide-react';
 import { createClient, type Session } from '@supabase/supabase-js';
 import './style.css';
-import { Landing } from './Landing';
 
-const { VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_API_URL } = import.meta.env;
+
+const VITE_SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const VITE_SUPABASE_PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const VITE_API_URL = process.env.NEXT_PUBLIC_API_URL;
 const auth = VITE_SUPABASE_URL && VITE_SUPABASE_PUBLISHABLE_KEY
   ? createClient(VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY)
   : null;
@@ -33,7 +35,7 @@ function errorMessage(error: unknown) {
 }
 
 function Brand() {
-  return <Link className="brand" to="/" aria-label="Brand2Flow home"><Workflow size={22} aria-hidden="true" />brand<span>2</span>flow</Link>;
+  return <a className="brand" href="/" aria-label="Brand2Flow home"><Workflow size={22} aria-hidden="true" />brand<span>2</span>flow</a>;
 }
 
 function AuthPage({ signup }: { signup: boolean }) {
@@ -87,7 +89,6 @@ function RequireSession({ session, children }: { session: Session | null | undef
 }
 
 function AppShell({ session, children }: { session: Session; children: ReactNode }) {
-  const navigate = useNavigate();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -97,7 +98,7 @@ function AppShell({ session, children }: { session: Session; children: ReactNode
     try {
       const result = await auth?.auth.signOut({ scope: 'local' });
       if (result?.error) throw result.error;
-      navigate('/');
+      window.location.assign('/');
     } catch (failure) {
       setError(errorMessage(failure));
     } finally {
@@ -217,7 +218,7 @@ function App() {
   }, []);
 
   return <Routes>
-    <Route path="/" element={<Landing signedIn={Boolean(session)} brand={<Brand />} />} />
+    <Route path="/" element={<a href="/">Open Brand2Flow</a>} />
     <Route path="/sign-in" element={session ? <Navigate to="/workspaces" replace /> : <AuthPage key="sign-in" signup={false} />} />
     <Route path="/sign-up" element={session ? <Navigate to="/workspaces" replace /> : <AuthPage key="sign-up" signup />} />
     <Route path="/workspaces" element={<RequireSession session={session}>{current => <Workspaces key={current.user.id} session={current} />}</RequireSession>} />
@@ -226,4 +227,4 @@ function App() {
   </Routes>;
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>);
+export default function WorkspaceApp() { return <BrowserRouter><App /></BrowserRouter>; }

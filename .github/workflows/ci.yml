@@ -15,4 +15,5 @@ jobs:
       - run: pnpm generate
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm --filter @brand2flow/web test
       - run: pnpm build

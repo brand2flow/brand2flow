@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 const env = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
-  WEB_ORIGIN: z.url().default('http://localhost:5173'),
+  WEB_ORIGIN: z.url().default('http://localhost:4001'),
   SUPABASE_URL: z.url(),
   SUPABASE_PUBLISHABLE_KEY: z.string().min(1),
   DATABASE_URL: z.string().min(1),
