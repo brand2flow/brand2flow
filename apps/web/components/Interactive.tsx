@@ -36,19 +36,19 @@ export function Wordmark() {
 }
 const menus = {
   Product: [
-    ["Interactive demo", "Explore five workflows", "demo"],
-    ["Content studio", "From brief to first draft", "studio"],
-    ["Calendar", "Organize the publishing week", "calendar"],
-    ["Analytics", "Review campaign signals", "analytics"],
+    ["Interactive demo", "Explore five workflows", "/demo"],
+    ["Content studio", "From brief to first draft", "/studio"],
+    ["Calendar", "Organize the publishing week", "/calendar"],
+    ["Analytics", "Review campaign signals", "/analytics"],
   ],
   Resources: [
     ["Solutions", "Find your team workflow", "solutions"],
-    ["Developers", "Explore the API design", "developers"],
-    ["Security", "Workspace access and privacy", "security"],
+    ["Developers", "Explore the API design", "/developers"],
+    ["Security", "Workspace access and privacy", "/security"],
     ["FAQ", "Answers before you join", "faq"],
   ],
   Company: [
-    ["Pricing", "Provisional plan preview", "pricing"],
+    ["Pricing", "Provisional plan preview", "/pricing"],
     ["Privacy", "Draft, pending legal review", "/privacy"],
     ["Terms", "Draft, pending legal review", "/terms"],
     ["Contact", "Reach the team", "/contact"],
@@ -83,7 +83,7 @@ export function Header() {
                   {links.map(([label, desc, id]) => (
                     <NavigationMenu.Link
                       key={id}
-                      href={id.startsWith("/") ? id : "#" + id}
+                      href={id.startsWith("/") ? id : "/#" + id}
                     >
                       <b>{label}</b>
                       <small>{desc}</small>
@@ -93,13 +93,13 @@ export function Header() {
               </NavigationMenu.Item>
             ))}
             <li>
-              <a href="#pricing">Pricing</a>
+              <a href="/pricing">Pricing</a>
             </li>
           </NavigationMenu.List>
         </NavigationMenu.Root>
         <div className="mast-actions">
           <a href="/sign-in">Log in</a>
-          <a className="btn compact" href="#waitlist">
+          <a className="btn compact" href="/#waitlist">
             Join waitlist <ArrowRight size={15} />
           </a>
           <button
@@ -119,7 +119,7 @@ export function Header() {
             ([name, , id]) => (
               <a
                 key={id}
-                href={id.startsWith("/") ? id : "#" + id}
+                href={id.startsWith("/") ? id : "/#" + id}
                 onClick={() => setOpen(false)}
               >
                 {name}
@@ -167,7 +167,7 @@ export function HeroCopy() {
         <a className="btn" href="#waitlist">
           Join the waitlist <ArrowRight size={17} />
         </a>
-        <a className="btn ghost" href="#demo">
+        <a className="btn ghost" href="/demo">
           <Play size={14} /> Explore demo
         </a>
       </motion.div>
@@ -290,7 +290,7 @@ export function Pricing() {
                 {" "}
                 {code} / {year ? "year" : "month"}
               </small>
-              <a href="#waitlist">
+              <a href="/#waitlist">
                 Join waitlist <ArrowRight size={15} />
               </a>
             </article>
@@ -344,5 +344,77 @@ export function Waitlist() {
       <small>By joining, you agree to receive Brand2Flow launch updates.</small>
       <p role="status">{status}</p>
     </form>
+  );
+}
+export function JoinCTA({ text }: { text: string }) {
+  return (
+    <section className="wrap section page-cta">
+      <p>{text}</p>
+      <a className="btn" href="/#waitlist">
+        Join the waitlist <ArrowRight size={16} />
+      </a>
+    </section>
+  );
+}
+const footerColumns = [
+  [
+    "Product",
+    ["Demo", "/demo"],
+    ["AI studio", "/studio"],
+    ["Calendar", "/calendar"],
+    ["Analytics", "/analytics"],
+  ],
+  [
+    "Explore",
+    ["Solutions", "/#solutions"],
+    ["Developers", "/developers"],
+    ["Pricing", "/pricing"],
+    ["Security", "/security"],
+  ],
+  [
+    "Access",
+    ["Join waitlist", "/#waitlist"],
+    ["Log in", "/sign-in"],
+    ["Register", "/sign-up"],
+  ],
+  [
+    "Legal",
+    ["Privacy (draft)", "/privacy"],
+    ["Terms (draft)", "/terms"],
+    ["Contact", "/contact"],
+  ],
+] as const;
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap footer">
+        <div className="footer-brand">
+          <Wordmark />
+          <p>Connect. Automate. Grow.</p>
+          <p className="footer-note">
+            Pre-launch preview. Illustrative product data — nothing shown
+            here is billed yet.
+          </p>
+        </div>
+        {footerColumns.map(([group, ...items]) => (
+          <div key={String(group)}>
+            <strong>{group}</strong>
+            {items.map(([t, h]) => (
+              <a key={t} href={h}>
+                {t}
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="wrap footer-bottom">
+        <span>© 2026 Brand2Flow. All rights reserved.</span>
+        <div className="footer-bottom-links">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/contact">Contact</a>
+        </div>
+      </div>
+    </footer>
   );
 }

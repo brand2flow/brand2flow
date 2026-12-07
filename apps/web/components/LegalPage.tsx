@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Wordmark } from "./Interactive";
+import { MarketingShell } from "./MarketingShell";
 
 export function LegalPage({
   title,
@@ -11,16 +11,8 @@ export function LegalPage({
   children: ReactNode;
 }) {
   return (
-    <div className="site">
-      <header className="mast">
-        <div className="wrap mast-inner">
-          <Wordmark />
-          <a className="btn compact" href="/#waitlist">
-            Join waitlist
-          </a>
-        </div>
-      </header>
-      <main className="wrap legal">
+    <MarketingShell>
+      <div className="wrap legal">
         <p className="draft-banner" role="alert">
           <strong>Draft — pending legal review.</strong> This page is a
           placeholder for the {title.toLowerCase()} and has not been reviewed
@@ -33,7 +25,7 @@ export function LegalPage({
         <p>
           Questions about this draft? <a href="/contact">Contact us</a>.
         </p>
-      </main>
-    </div>
+      </div>
+    </MarketingShell>
   );
 }

@@ -1,14 +1,11 @@
 import {
+  ArrowRight,
   AudioLines,
   BriefcaseBusiness,
   Building2,
-  Check,
   Code2,
   Film,
-  Fingerprint,
   Instagram,
-  LockKeyhole,
-  ShieldCheck,
   ShoppingBag,
   Users,
   Youtube,
@@ -17,14 +14,8 @@ import {
   Pin,
   Sparkles,
 } from "lucide-react";
-import {
-  Demo,
-  Header,
-  HeroCopy,
-  Pricing,
-  Waitlist,
-  Wordmark,
-} from "../components/Interactive";
+import { HeroCopy, Waitlist } from "../components/Interactive";
+import { MarketingShell } from "../components/MarketingShell";
 import { HeroVisual, Preview, type Stage } from "../components/Product";
 
 const networks = [
@@ -109,12 +100,7 @@ const questions = [
 ];
 export default function Home() {
   return (
-    <div className="site">
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main">
+    <MarketingShell>
         <section className="hero">
           <div className="wrap hero-grid">
             <HeroCopy />
@@ -123,7 +109,7 @@ export default function Home() {
         </section>
         <section className="network">
           <div className="wrap">
-            <div><p>PLANNED CHANNEL INTEGRATIONS</p><label className="ticker-control"><input type="checkbox"/> Pause animation</label></div>
+            <div><p>PLANNED CHANNEL INTEGRATIONS</p></div>
             <div className="ticker">
               <div>
                 {[0, 1].map((k) => (
@@ -140,13 +126,17 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section id="demo" className="wrap section">
+        <section className="wrap section">
           <p className="eyebrow">The product tour</p>
           <h2>One campaign. Five perspectives.</h2>
           <p className="intro">
-            Follow an illustrative campaign through the planned workspace.
+            Follow an illustrative campaign through the planned workspace,
+            from first draft to results.
           </p>
-          <Demo />
+          <Preview stage="Create" />
+          <a className="btn ghost" href="/demo">
+            Explore the full demo <ArrowRight size={16} />
+          </a>
         </section>
         <section className="dark">
           <div className="wrap section">
@@ -160,7 +150,13 @@ export default function Home() {
               {features.map(([id, title, desc, stage]) => (
                 <article id={id} key={id}>
                   <small>Planned feature</small>
-                  <h3>{title}</h3>
+                  <h3>
+                    {["studio", "calendar", "analytics"].includes(id) ? (
+                      <a href={`/${id}`}>{title}</a>
+                    ) : (
+                      title
+                    )}
+                  </h3>
                   <p>{desc}</p>
                   <Preview stage={stage} />
                 </article>
@@ -201,14 +197,18 @@ export default function Home() {
             </ol>
           </div>
         </section>
-        <section id="developers" className="wrap section split">
+        <section className="wrap section split">
           <div>
             <p className="eyebrow">For developers</p>
             <h2>One API for your publishing stack.</h2>
             <p className="intro">
               A planned unified interface for creating drafts across brand
-              workspaces. This example illustrates the proposed request format.
+              workspaces, alongside the authenticated workspace API that
+              exists today.
             </p>
+            <a className="btn ghost" href="/developers">
+              See the API preview <ArrowRight size={16} />
+            </a>
           </div>
           <div className="code">
             <small>API DESIGN PREVIEW</small>
@@ -261,47 +261,28 @@ export default function Home() {
             </table>
           </div>
         </section>
-        <section id="pricing" className="wrap section">
+        <section className="wrap section">
           <p className="eyebrow">Pricing preview</p>
           <h2>Choose the scale of your studio.</h2>
           <p className="intro">
-            Illustrative USD pricing, subject to approval. Billing opens after
-            launch.
+            Illustrative USD and INR pricing, subject to approval. Billing
+            opens after launch.
           </p>
-          <Pricing />
+          <a className="btn ghost" href="/pricing">
+            See full pricing <ArrowRight size={16} />
+          </a>
         </section>
-        <section id="security" className="dark">
+        <section className="dark">
           <div className="wrap section">
             <p className="eyebrow">Security &amp; privacy</p>
             <h2>Each brand has its own space.</h2>
-            <div className="trust">
-              {[
-                [
-                  LockKeyhole,
-                  "Session verification",
-                  "The API checks the signed-in user before serving workspace data.",
-                ],
-                [
-                  ShieldCheck,
-                  "Membership controls",
-                  "Workspace reads require a matching membership.",
-                ],
-                [
-                  Fingerprint,
-                  "Waitlist privacy",
-                  "Joining records your email and sign-up time for launch updates.",
-                ],
-              ].map(([I, t, d]) => {
-                const Icon = I as typeof Check;
-                return (
-                  <article key={String(t)}>
-                    <Icon />
-                    <h3>{String(t)}</h3>
-                    <p>{String(d)}</p>
-                  </article>
-                );
-              })}
-            </div>
+            <p className="intro">
+              Workspace isolation, session verification and waitlist privacy
+              are built into the API foundation from the first request.
+            </p>
+            <a className="btn ghost" href="/security">
+              Read how it works <ArrowRight size={16} />
+            </a>
           </div>
         </section>
         <section id="faq" className="wrap section split">
@@ -337,48 +318,6 @@ export default function Home() {
             <Waitlist />
           </div>
         </section>
-      </main>
-      <footer className="wrap footer">
-        <div>
-          <Wordmark />
-          <p>Connect. Automate. Grow.</p>
-        </div>
-        {[
-          [
-            "Product",
-            ["Demo", "#demo"],
-            ["AI studio", "#studio"],
-            ["Calendar", "#calendar"],
-          ],
-          [
-            "Explore",
-            ["Solutions", "#solutions"],
-            ["Developers", "#developers"],
-            ["Pricing", "#pricing"],
-          ],
-          [
-            "Access",
-            ["Join waitlist", "#waitlist"],
-            ["Log in", "/sign-in"],
-            ["Register", "/sign-up"],
-          ],
-          [
-            "Legal",
-            ["Privacy (draft)", "/privacy"],
-            ["Terms (draft)", "/terms"],
-            ["Contact", "/contact"],
-          ],
-        ].map(([group, ...items]) => (
-          <div key={String(group)}>
-            <strong>{group}</strong>
-            {items.map(([t, h]) => (
-              <a key={t} href={h}>
-                {t}
-              </a>
-            ))}
-          </div>
-        ))}
-      </footer>
-    </div>
+    </MarketingShell>
   );
 }
