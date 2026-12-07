@@ -3,7 +3,7 @@ import { Footer, Header } from "./Interactive";
 
 export function MarketingShell({ children }: { children: ReactNode }) {
   return (
-    <div className="site">
+    <div className="site" id="top">
       <a className="skip" href="#main">
         Skip to content
       </a>

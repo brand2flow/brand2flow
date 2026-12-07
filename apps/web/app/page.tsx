@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { HeroCopy, Waitlist } from "../components/Interactive";
 import { MarketingShell } from "../components/MarketingShell";
+import { Mascot } from "../components/Mascot";
 import { HeroVisual, Preview, type Stage } from "../components/Product";
 
 const networks = [
@@ -306,6 +307,7 @@ export default function Home() {
         <section id="waitlist" className="final">
           <div className="wrap section split">
             <div>
+              <Mascot size={72} />
               <p className="overline">
                 <Sparkles size={14} /> EARLY ACCESS
               </p>

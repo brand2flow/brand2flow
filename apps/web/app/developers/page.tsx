@@ -1,33 +1,59 @@
 import type { Metadata } from "next";
-import { JoinCTA } from "../../components/Interactive";
+import { Check, Clock, Code2 } from "lucide-react";
+import { JoinCTA, PageHero } from "../../components/Interactive";
 import { MarketingShell } from "../../components/MarketingShell";
 
 export const metadata: Metadata = {
   title: "Developers | Brand2Flow",
 };
 
+const available = [
+  "Supabase bearer-token authentication on every request",
+  "GET/POST /api/workspaces, scoped to your own membership",
+  "GET /api/workspaces/:id for a single workspace you belong to",
+];
+const planned = [
+  "A unified endpoint for creating drafts across brand workspaces",
+  "Channel-specific publishing status and scheduling via the API",
+  "Webhooks for review and publish events",
+];
+
 export default function DevelopersPage() {
   return (
     <MarketingShell>
+      <PageHero
+        icon={<Code2 size={20} />}
+        eyebrow="For developers"
+        title="One API for your publishing stack."
+        intro="A planned unified interface for creating drafts across brand workspaces, alongside the authenticated workspace API that exists today."
+      />
       <section className="wrap section split">
         <div>
-          <p className="eyebrow">For developers</p>
-          <h1>One API for your publishing stack.</h1>
-          <p className="intro">
-            A planned unified interface for creating drafts across brand
-            workspaces. The example on the right illustrates the proposed
-            request format — it is a design preview, not a live endpoint.
-          </p>
-          <p className="intro">
-            What already exists today is a small, authenticated Express API:
-            Supabase bearer-token verification, and workspace creation and
-            listing scoped to your account (<code>GET/POST /api/workspaces</code>,{" "}
-            <code>GET /api/workspaces/:id</code>). The publishing endpoint
-            below is the next milestone, not yet built.
-          </p>
+          <div className="api-status">
+            <div>
+              <h3>
+                <Check size={16} /> Available today
+              </h3>
+              <ul>
+                {available.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>
+                <Clock size={16} /> Planned
+              </h3>
+              <ul>
+                {planned.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
         <div className="code">
-          <small>API DESIGN PREVIEW</small>
+          <small>API DESIGN PREVIEW — NOT YET LIVE</small>
           <pre>
             <code>
               {

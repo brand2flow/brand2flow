@@ -1,20 +1,29 @@
 "use client";
-import { useState, useEffect, useRef, type FormEvent } from "react";
+import { useState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { motion, useReducedMotion } from "motion/react";
 import {
+  ArrowLeft,
   ArrowRight,
+  ArrowUp,
+  Blocks,
+  CalendarDays,
+  ChartNoAxesCombined,
   ChevronDown,
+  Fingerprint,
+  KeyRound,
+  Compass,
   Menu,
   Play,
-  X,
-  CalendarDays,
-  WandSparkles,
+  ScrollText,
   Send,
-  ChartNoAxesCombined,
+  ShieldCheck,
+  WandSparkles,
   Workflow,
+  X,
 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
+import { Mascot } from "./Mascot";
 import { Preview, stages } from "./Product";
 
 export function Wordmark() {
@@ -48,6 +57,7 @@ const menus = {
     ["FAQ", "Answers before you join", "faq"],
   ],
   Company: [
+    ["About", "Who's building Brand2Flow", "/about"],
     ["Pricing", "Provisional plan preview", "/pricing"],
     ["Privacy", "Draft, pending legal review", "/privacy"],
     ["Terms", "Draft, pending legal review", "/terms"],
@@ -346,18 +356,47 @@ export function Waitlist() {
     </form>
   );
 }
+export function PageHero({
+  icon,
+  eyebrow,
+  title,
+  intro,
+}: {
+  icon: ReactNode;
+  eyebrow: string;
+  title: ReactNode;
+  intro?: string;
+}) {
+  return (
+    <section className="dark page-hero">
+      <div className="wrap">
+        <a className="breadcrumb" href="/">
+          <ArrowLeft size={14} /> Back to home
+        </a>
+        <div className="hero-badge">{icon}</div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        {intro && <p className="intro">{intro}</p>}
+      </div>
+    </section>
+  );
+}
 export function JoinCTA({ text }: { text: string }) {
   return (
-    <section className="wrap section page-cta">
-      <p>{text}</p>
-      <a className="btn" href="/#waitlist">
-        Join the waitlist <ArrowRight size={16} />
-      </a>
+    <section className="wrap section">
+      <div className="page-cta">
+        <Mascot size={64} />
+        <p>{text}</p>
+        <a className="btn" href="/#waitlist">
+          Join the waitlist <ArrowRight size={16} />
+        </a>
+      </div>
     </section>
   );
 }
 const footerColumns = [
   [
+    Blocks,
     "Product",
     ["Demo", "/demo"],
     ["AI studio", "/studio"],
@@ -365,6 +404,7 @@ const footerColumns = [
     ["Analytics", "/analytics"],
   ],
   [
+    Compass,
     "Explore",
     ["Solutions", "/#solutions"],
     ["Developers", "/developers"],
@@ -372,21 +412,37 @@ const footerColumns = [
     ["Security", "/security"],
   ],
   [
+    KeyRound,
     "Access",
     ["Join waitlist", "/#waitlist"],
     ["Log in", "/sign-in"],
     ["Register", "/sign-up"],
   ],
   [
+    ScrollText,
     "Legal",
+    ["About", "/about"],
     ["Privacy (draft)", "/privacy"],
     ["Terms (draft)", "/terms"],
     ["Contact", "/contact"],
   ],
 ] as const;
+const footerTrust = [
+  [ShieldCheck, "Row-level security on every table"],
+  [Fingerprint, "Session-verified API access"],
+  [KeyRound, "No card required to join the waitlist"],
+] as const;
 export function Footer() {
   return (
     <footer className="site-footer">
+      <div className="wrap footer-trust">
+        {footerTrust.map(([Icon, label]) => (
+          <span key={label}>
+            <Icon size={15} />
+            {label}
+          </span>
+        ))}
+      </div>
       <div className="wrap footer">
         <div className="footer-brand">
           <Wordmark />
@@ -396,11 +452,14 @@ export function Footer() {
             here is billed yet.
           </p>
         </div>
-        {footerColumns.map(([group, ...items]) => (
+        {footerColumns.map(([Icon, group, ...items]) => (
           <div key={String(group)}>
-            <strong>{group}</strong>
+            <strong>
+              <Icon size={13} />
+              {group}
+            </strong>
             {items.map(([t, h]) => (
-              <a key={t} href={h}>
+              <a key={t} href={h as string}>
                 {t}
               </a>
             ))}
@@ -408,12 +467,17 @@ export function Footer() {
         ))}
       </div>
       <div className="wrap footer-bottom">
-        <span>© 2026 Brand2Flow. All rights reserved.</span>
         <div className="footer-bottom-links">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/contact">Contact</a>
         </div>
+        <a href="#top" className="footer-top">
+          Back to top <ArrowUp size={13} />
+        </a>
+      </div>
+      <div className="wrap footer-copyright">
+        © 2026 Brand2Flow. All rights reserved.
       </div>
     </footer>
   );

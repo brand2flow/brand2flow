@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Fingerprint, LockKeyhole, ShieldCheck } from "lucide-react";
-import { JoinCTA } from "../../components/Interactive";
+import { Fingerprint, KeyRound, LockKeyhole, ShieldCheck } from "lucide-react";
+import { JoinCTA, PageHero } from "../../components/Interactive";
 import { MarketingShell } from "../../components/MarketingShell";
 
 export const metadata: Metadata = {
@@ -28,29 +28,41 @@ const trust = [
 export default function SecurityPage() {
   return (
     <MarketingShell>
-      <section className="wrap section">
-        <p className="eyebrow">Security &amp; privacy</p>
-        <h1>Each brand has its own space.</h1>
-        <p className="intro">
-          The workspace foundation is built around per-account isolation
-          from the first request, not bolted on later.
-        </p>
-        <div className="trust">
-          {trust.map(([Icon, t, d]) => (
-            <article key={t}>
-              <Icon />
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </article>
-          ))}
+      <PageHero
+        icon={<ShieldCheck size={20} />}
+        eyebrow="Security & privacy"
+        title="Each brand has its own space."
+        intro="The workspace foundation is built around per-account isolation from the first request, not bolted on later."
+      />
+      <section className="dark page-body">
+        <div className="wrap section">
+          <div className="trust">
+            {trust.map(([Icon, t, d]) => (
+              <article key={t}>
+                <span className="icon-badge">
+                  <Icon size={18} />
+                </span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </article>
+            ))}
+          </div>
+          <div className="security-note">
+            <span className="icon-badge">
+              <KeyRound size={18} />
+            </span>
+            <div>
+              <h3>Row-level security, underneath the API</h3>
+              <p>
+                PostgreSQL row-level security is enabled on every application
+                table. Only the server&rsquo;s own database role — the one
+                the Express API connects with — can read them; a
+                browser-exposed Supabase key cannot query workspace or
+                waitlist data directly, even if it leaked.
+              </p>
+            </div>
+          </div>
         </div>
-        <p className="intro" style={{ marginTop: 40 }}>
-          Underneath the API layer, PostgreSQL row-level security is enabled
-          on every application table. Only the server's own database role —
-          the one the Express API connects with — can read them; a
-          browser-exposed Supabase key cannot query workspace or waitlist
-          data directly, even if it leaked.
-        </p>
       </section>
       <JoinCTA text="More on how data is handled is in our draft privacy policy." />
     </MarketingShell>

@@ -915,6 +915,145 @@
 .trust svg {
   color: #a597f9;
 }
+.trust article {
+  background: #ffffff0a;
+  border: 1px solid #ffffff17;
+  border-radius: 16px;
+  padding: 26px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+.trust article:hover {
+  transform: translateY(-6px);
+  border-color: #ffffff2e;
+  background: #ffffff10;
+}
+.icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #7c3aed40, #22d3ee2b);
+  border: 1px solid #ffffff1f;
+  margin-bottom: 14px;
+}
+.icon-badge svg {
+  color: #cdbcff;
+}
+.security-note {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-top: 32px;
+  padding: 28px;
+  background: #ffffff08;
+  border: 1px solid #ffffff17;
+  border-radius: 16px;
+}
+.security-note .icon-badge {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.security-note h3 {
+  margin-bottom: 8px;
+}
+.api-status {
+  display: grid;
+  gap: 24px;
+  margin-top: 8px;
+}
+.api-status h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.api-status > div:first-child h3 {
+  color: #16833e;
+}
+.api-status > div:first-child svg {
+  color: #16833e;
+}
+.api-status > div:last-child h3 {
+  color: #9a6a0d;
+}
+.api-status > div:last-child svg {
+  color: #9a6a0d;
+}
+.api-status ul {
+  display: grid;
+  gap: 8px;
+}
+.api-status li {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  padding-left: 20px;
+  position: relative;
+}
+.api-status li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+}
+.api-status > div:first-child li::before {
+  color: #16833e;
+}
+.api-status > div:last-child li::before {
+  color: #9a6a0d;
+}
+.mascot {
+  filter: drop-shadow(0 16px 30px #4224832e);
+}
+.final .mascot {
+  margin-bottom: 20px;
+}
+.product-showcase {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.product-showcase::before {
+  content: "";
+  position: absolute;
+  inset: -16%;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 40%, #7c3aed2e, transparent 70%);
+  filter: blur(40px);
+}
+.page-hero .wrap.about-hero-grid {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+.about-hero-grid > div:first-child {
+  max-width: 600px;
+}
+.mascot-orb {
+  transform-origin: 148px 60px;
+  animation: mascot-float 3.2s ease-in-out infinite;
+}
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
 .site details {
   border-bottom: 1px solid var(--line);
   padding: 15px 0;
@@ -991,12 +1130,32 @@
   );
   pointer-events: none;
 }
+.footer-trust {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding-block: 28px 20px;
+  border-bottom: 1px solid #ffffff14;
+  font-size: 13px;
+  color: #9aa3c4;
+}
+.footer-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-trust svg {
+  color: #8fd7ff;
+  flex-shrink: 0;
+}
 .footer {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: 1.6fr repeat(4, 1fr);
-  padding-block: 56px 40px;
+  padding-block: 48px 40px;
   gap: 24px;
 }
 .footer-brand {
@@ -1016,6 +1175,8 @@
   align-content: start;
   justify-items: start;
   gap: 9px;
+  border-left: 1px solid #ffffff0f;
+  padding-left: 20px;
 }
 .footer strong {
   margin-bottom: 8px;
@@ -1024,6 +1185,12 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.footer strong svg {
+  color: #6a74a0;
 }
 .footer a {
   position: relative;
@@ -1057,10 +1224,18 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  padding-block: 20px 32px;
+  padding-block: 20px;
   border-top: 1px solid #ffffff14;
   font-size: 12px;
   color: #7b85a3;
+}
+.footer-copyright {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding-block: 0 28px;
+  font-size: 12px;
+  color: #5c6688;
 }
 .footer-bottom-links {
   display: flex;
@@ -1071,6 +1246,16 @@
   transition: color 0.2s ease;
 }
 .footer-bottom-links a:hover {
+  color: #ffffff;
+}
+.footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9aa3c4;
+  transition: color 0.2s ease;
+}
+.footer-top:hover {
   color: #ffffff;
 }
 .site .legal {
@@ -1114,12 +1299,59 @@
   color: #8a93a8;
   margin-top: -6px;
 }
+.page-hero {
+  padding-block: 56px 48px;
+}
+.page-hero .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.page-hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.08;
+  margin: 16px 0 14px;
+  max-width: 760px;
+  color: #f8fafc;
+}
+.page-hero .intro {
+  max-width: 620px;
+  font-size: 17px;
+}
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #8f99bd;
+  margin-bottom: 28px;
+  transition: color 0.2s ease;
+}
+.breadcrumb:hover {
+  color: #fff;
+}
+.hero-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #7c3aed4d, #22d3ee33);
+  border: 1px solid #ffffff22;
+  color: #cdbcff;
+}
 .page-cta {
   text-align: center;
-  padding-block: 48px 72px;
+  padding: clamp(32px, 5vw, 56px) 24px;
   display: grid;
-  gap: 18px;
-  justify-content: center;
+  gap: 14px;
+  justify-items: center;
+  background: radial-gradient(ellipse at 50% 0%, #efe9ff, transparent 70%), #faf9ff;
+  border: 1px solid #ece6ff;
+  border-radius: 22px;
+}
+.page-cta svg {
+  color: #7c3aed;
 }
 .page-cta p {
   color: var(--muted);
@@ -1227,6 +1459,11 @@
   }
 }
 @media (max-width: 850px) {
+  .page-hero .wrap.about-hero-grid {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 24px;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -1360,6 +1597,14 @@
   }
   .footer > div:first-child {
     grid-column: 1/-1;
+  }
+  .footer > div {
+    border-left: none;
+    padding-left: 0;
+  }
+  .footer-cta {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .hero .btn {
     padding: 11px 13px;
